@@ -1,13 +1,15 @@
-const express = require('express');//import express 
-const taskRoutes = require('./routes/taskRoutes')
 
-const app = express();//creates ab express application instance
-app.use(express.json());//parses json from req body(incoming)
+const express = require('express');
 
-app.use("/api/tasks", taskRoutes)
+const taskRoutes = require('./routes/taskRoutes');
+const connectDB = require('./config/db');
+
+const app = express();
+app.use(express.json());
+app.use('/api/tasks', taskRoutes);
 
 
-
+// Error middleware
 let errMiddleware = (err, req, res, next) => {
     let statusCode = err.statusCode || 500;
 
@@ -17,7 +19,15 @@ let errMiddleware = (err, req, res, next) => {
     });
 };
 
-
 app.use(errMiddleware);
 
-app.listen(3000, ()=>console.log('Server started in port no 3000'));
+// Connect database and start server
+const startServer = async () => {
+    await connectDB();
+
+    app.listen(3000, () => {
+        console.log('Server started on port 3000');
+    });
+};
+
+startServer();

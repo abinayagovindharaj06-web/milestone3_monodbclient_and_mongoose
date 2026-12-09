@@ -1,3 +1,4 @@
+
 const express = require("express");
 
 const {
@@ -6,16 +7,21 @@ const {
     createTask,
     updateTask,
     deleteTask,
-    getTaskStats
+    viewTaskSummary
 } = require("../controllers/taskController");
 
 const router = express.Router();
 
 router.get("/", getTasks);
-router.get("/stats", getTaskStats); // Keep before /:id
+
+router.get("/summary", viewTaskSummary);
+
 router.get("/:id", getTaskById);
+
 router.post("/", createTask);
+
 router.patch("/:id", updateTask);
+
 router.delete("/:id", deleteTask);
 
 module.exports = router;
